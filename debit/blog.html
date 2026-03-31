@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Header</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #eef1e6;
+}
+
+/* ================= HEADER ================= */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 80px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: 0.3s;
+}
+
+/* SCROLL */
+.header.scrolled {
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.logo img {
+  height: 45px;
+  filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(487%) hue-rotate(40deg);
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 35px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #0d2b1f;
+  font-size: 17px;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #7ed321;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* ICON */
+.icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #000;
+}
+
+.icon:hover {
+  color: #7ed321;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #8be12f;
+  color: #0d2b1f;
+  padding: 12px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+}
+
+/* ================= MOBILE ================= */
+.mobile-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+
+  .header {
+    padding: 15px 20px;
+  }
+
+  .nav {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    display: none;
+    padding: 25px;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .desktop-btn {
+    display: none;
+  }
+
+  .mobile-btn {
+    display: flex;
+    width: 90%;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .icon span {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="logo.webp" alt="logo">
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="navMenu">
+    <a href="home.html">HOME +</a>
+    <a href="about.html">ABOUT +</a>
+    <a href="service.html">SERVICES +</a>
+    <a href="page.html">PAGES +</a>
+    <a href="blog.html" class="active">BLOG +</a>
+
+    <!-- MOBILE BUTTON -->
+    <a href="contact.html" class="btn mobile-btn">Get Started ↗</a>
+  </nav>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <a href="#" class="icon"><i class="fa fa-search"></i><span>Search</span></a>
+
+    <a href="login.html" class="icon">
+      <i class="fa fa-user"></i>
+      <span>Login</span>
+    </a>
+
+    <!-- DESKTOP BUTTON -->
+    <a href="contact.html" class="btn desktop-btn">Get Started ↗</a>
+
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+</header>
+
+<script>
+
+// MENU
+const hamburger = document.getElementById("hamburger");
+const nav = document.getElementById("navMenu");
+
+hamburger.onclick = () => {
+  nav.classList.toggle("active");
+};
+
+// SCROLL
+window.addEventListener("scroll", () => {
+  const header = document.querySelector(".header");
+
+  if (window.scrollY > 50) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+});
+
+</script>
+
+
+<section class="about-hero">
+
+  <!-- LEFT CARD -->
+  <div class="card card-left">
+    <img src="cardd.webp" alt="">
+  </div>
+
+  <!-- RIGHT CARD -->
+  <div class="card card-right">
+    <img src="cardd.webp" alt="">
+  </div>
+
+  <!-- CENTER TEXT -->
+  <div class="about-content">
+    <h1>BLOG</h1>
+    <div class="breadcrumb">
+      Home / <span>OUR BLOGS</span>
+    </div>
+  </div>
+
+</section>
+
+<style>
+
+/* ABOUT SECTION */
+.about-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  padding: 80px 20px;
+
+   background: #d9e4bb;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* TEXT */
+.about-content h1 {
+  font-size: 60px;
+  color: #0d2b1f;
+}
+
+.breadcrumb {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.breadcrumb span {
+  color: #7ed321;
+}
+
+/* FLOATING CARDS */
+.card {
+  position: absolute;
+  width: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: float 4s ease-in-out infinite;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+/* DESKTOP */
+.card-left {
+  left: 120px;
+  top: 80px;
+}
+
+.card-right {
+  right: 120px;
+  top: 140px;
+  animation-delay: 1s;
+}
+
+/* FLOAT */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+  .about-content h1 {
+    font-size: 34px;
+  }
+
+  .breadcrumb {
+    font-size: 14px;
+  }
+
+  .card {
+    width: 120px;
+    opacity: 0.8;
+  }
+
+  .card-left {
+    left: -20px;
+    top: 50px;
+  }
+
+  .card-right {
+    right: -20px;
+    top: 120px;
+  }
+}
+@media(max-width:900px){
+  .card img{
+    filter:blur(1px);
+  }
+}
+/* SECTION */
+.about-hero{
+  position:relative;
+  height:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* CARDS */
+.card{
+  position:absolute;
+}
+
+.card img{
+  width:180px;
+  border-radius:15px;
+}
+
+/* LEFT */
+.card-left{
+  left:80px;
+  top:80px;
+}
+
+/* RIGHT */
+.card-right{
+  right:80px;
+  bottom:60px;
+}
+
+/* TEXT */
+.about-content h1{
+  font-size:48px;
+}
+
+.breadcrumb{
+  margin-top:10px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+
+  .about-hero{
+    height:250px;
+    padding:20px;
+  }
+
+  /* SMALL CARDS */
+  .card img{
+    width:90px;
+    opacity:0.7;
+  }
+
+  /* REPOSITION */
+  .card-left{
+    left:10px;
+    top:40px;
+  }
+
+  .card-right{
+    right:10px;
+    bottom:20px;
+  }
+
+  /* TEXT FIX */
+  .about-content h1{
+    font-size:28px;
+  }
+
+  .breadcrumb{
+    font-size:14px;
+  }
+
+}
+</style>
+
+
+<!-- ================= BLOG ================= -->
+<section class="blog-sec" id="blogSec">
+
+  <p class="blog-tag">LATEST BLOG</p>
+
+  <h1>
+    Smart Tools For Creative 
+    <span class="blog-wave">Financial</span><br>
+    Planning
+  </h1>
+
+  <div class="blog-main">
+
+    <!-- LEFT -->
+    <div class="blog-left">
+
+      <!-- CARD 1 -->
+      <div class="blog-card fade">
+        <img src="women.webp">
+        <div class="blog-content">
+          <p class="meta">Aug 06, 2024 • No Comment</p>
+          <h3>How To Easily Understand Your Insurance Contract</h3>
+          <p>With a robust suite of products ranging from digital banking.</p>
+          <span>Read More ↗</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="blog-card fade">
+        <img src="feed1.webp">
+        <div class="blog-content">
+          <p class="meta">Aug 07, 2024 • No Comment</p>
+          <h3>The Basics Of Financial Responsibility</h3>
+          <p>With a robust suite of products ranging from digital banking.</p>
+          <span>Read More ↗</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT BIG CARD -->
+    <div class="blog-right fade">
+      <img src="machine.webp">
+
+      <div class="blog-content">
+        <p class="meta">Aug 08, 2024 • No Comment</p>
+        <h3>Effective Financial Management Crucial For Most Organizations</h3>
+        <p>We are at the forefront of revolutionizing financial solutions bridging modern banking.</p>
+        <span>Read More ↗</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.blog-sec {
+  padding: 100px 90px;
+  background: #ffffff; /* 🔥 PLAIN BG */
+  text-align: center;
+}
+
+/* TITLE */
+.blog-sec h1 {
+  font-size: 48px;
+  color: #0f3d2e;
+  margin-bottom: 60px;
+}
+
+/* WAVE */
+.blog-wave {
+  position: relative;
+}
+
+.blog-wave::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+
+  background: url("data:image/svg+xml;utf8,<svg width='100' height='10'><path d='M0 5 Q 5 0, 10 5 T 20 5 T 30 5 T 40 5 T 50 5 T 60 5 T 70 5 T 80 5 T 90 5 T 100 5' stroke='%238bd400' fill='transparent' stroke-width='2'/></svg>");
+}
+
+/* MAIN */
+.blog-main {
+  display: flex;
+  gap: 30px;
+}
+
+/* LEFT */
+.blog-left {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.blog-card {
+  display: flex;
+  gap: 15px;
+  background: #f4f4f4;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: left;
+}
+
+.blog-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* RIGHT */
+.blog-right {
+  width: 50%;
+  background: #f4f4f4;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.blog-right img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.blog-content {
+  padding: 20px;
+}
+
+.blog-content h3 {
+  margin: 10px 0;
+}
+
+.meta {
+  font-size: 13px;
+  color: #666;
+}
+
+/* ANIMATION */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 📱 MOBILE */
+@media (max-width: 900px) {
+
+  .blog-sec {
+    padding: 60px 20px;
+  }
+
+  .blog-sec h1 {
+    font-size: 28px;
+  }
+
+  .blog-main {
+    flex-direction: column;
+  }
+
+  .blog-left,
+  .blog-right {
+    width: 100%;
+  }
+
+  .blog-card {
+    flex-direction: column;
+  }
+
+  .blog-card img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .blog-right img {
+    height: 200px;
+  }
+
+}
+
+</style>
+
+<script>
+
+/* 🔥 SCROLL FADE (REPEAT) */
+const blogFade = document.querySelectorAll(".fade");
+
+window.addEventListener("scroll", () => {
+
+  const trigger = window.innerHeight * 0.85;
+
+  blogFade.forEach((el, i) => {
+    const top = el.getBoundingClientRect().top;
+
+    if (top < trigger) {
+      setTimeout(() => {
+        el.classList.add("show");
+      }, i * 150);
+    } else {
+      el.classList.remove("show");
+    }
+  });
+
+});
+
+</script>
+<section class="finto-blog-big">
+
+  <h1 class="blog-title">Latest Insights</h1>
+
+  <div class="blog-grid">
+
+    <!-- 1 -->
+    <div class="blog-card">
+      <img src="blog1.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>How To Easily Understand Your Insurance Contract</h3>
+        <p>Modern banking solutions simplified for users.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="blog-card">
+      <img src="blog2.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Wages And Benefits Growth Deals Yet Another Blow</h3>
+        <p>Business growth strategies with fintech.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="blog-card">
+      <img src="blog3.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Unwinding EEUR Issuance And Boosting</h3>
+        <p>Advanced financial tools for better control.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="blog-card">
+      <img src="blog4.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Transforming Payments With Blockchain</h3>
+        <p>Blockchain changing the future of payments.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="blog-card">
+      <img src="blog5.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Smart Investment Planning For Beginners</h3>
+        <p>Learn how to invest wisely with simple strategies.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="blog-card">
+      <img src="blog1.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Digital Banking Security Tips</h3>
+        <p>Keep your transactions safe with these tips.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="blog-card">
+      <img src="blog2.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>How To Manage Personal Finances Easily</h3>
+        <p>Control your spending and save efficiently.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="blog-card">
+      <img src="blog4.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Future Of Cashless Payments</h3>
+        <p>Explore the rise of digital transactions worldwide.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SAME CSS (no change needed) */
+.finto-blog-big {
+  padding: 100px 60px;
+}
+
+.blog-title {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 60px;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+.blog-card.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.blog-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.blog-card .content {
+  padding: 20px;
+}
+
+.blog-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+<script>
+
+const blogCards = document.querySelectorAll('.blog-card');
+
+window.addEventListener("scroll", () => {
+
+  blogCards.forEach((card, index) => {
+
+    const rect = card.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight - 100) {
+
+      setTimeout(() => {
+        card.classList.add("show");
+      }, index * 150);
+
+    }
+
+  });
+
+});
+
+</script>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <h1>Subscribe Newsletter</h1>
+
+      <div class="subscribe-box">
+        <input type="email" placeholder="Enter Your Email">
+        <button onclick="window.location.href='404.html'">Subscribe ↗</button>
+      </div>
+
+      <div class="social">
+        <p>Follow Us:</p>
+        <div class="icons">
+          <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+          <a href="404.html"><i class="fab fa-x-twitter"></i></a>
+          <a href="404.html"><i class="fab fa-instagram"></i></a>
+          <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="home.html">home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="service.html">service</a></li>
+        <li><a href="page.html">page</a></li>
+        <li><a href="blog.html">blog</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h3>Our Services</h3>
+      <ul>
+        <li><a href="404.html">Mobile Banking</a></li>
+        <li><a href="404.html">Advanced Security</a></li>
+        <li><a href="404.html">Digital Wallet</a></li>
+        <li><a href="404.html">Budgeting Tools</a></li>
+        <li><a href="404.html">Making Transactions</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h3>Get In Touch</h3>
+
+      <p><strong>📍 Location:</strong><br>18 Tanglewood Lane Gulfport</p>
+      <p><strong>✉ Email:</strong><br>hello@finto.com</p>
+      <p><strong>📞 Phone:</strong><br>+001 (808) 5550148</p>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <p>© <span>Stackly</span> Is Proudly Owned By <span>HiBootstrap</span></p>
+
+    <img src="logo.webp" alt="logo">
+
+    <div class="footer-links">
+      <a href="404.html">Privacy Policy</a>
+      <span>•</span>
+      <a href="404.html">Terms & Conditions</a>
+    </div>
+
+  </div>
+
+</footer>
+
+<style>
+
+/* FOOTER */
+.footer {
+  background: #0f3d2e;
+  color: #fff;
+  padding: 80px 90px 30px;
+}
+
+/* TOP */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* COLUMN */
+.footer-col {
+  flex: 1;
+}
+
+/* TITLE */
+.footer-col h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.footer-col h3 {
+  margin-bottom: 20px;
+}
+
+/* SUBSCRIBE */
+.subscribe-box {
+  display: flex;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.subscribe-box input {
+  flex: 1;
+  border: none;
+  padding: 15px;
+  outline: none;
+}
+
+.subscribe-box button {
+  background: #8bd400;
+  border: none;
+  padding: 15px 25px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* SOCIAL */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icons a {
+  text-decoration: none;
+}
+
+.icons i {
+  background: #fff;
+  color: #0f3d2e;
+  padding: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+/* LINKS */
+.footer a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #8bd400;
+}
+
+/* LIST */
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+/* CONTACT */
+.footer-col p {
+  margin-bottom: 15px;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 20px;
+}
+
+.footer-bottom span {
+  color: #8bd400;
+}
+
+.footer-bottom img {
+  height: 40px;
+}
+
+.footer-links a {
+  margin: 0 5px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 900px) {
+
+  .footer {
+    padding: 50px 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-col h1 {
+    font-size: 26px;
+  }
+
+  .subscribe-box {
+    flex-direction: column;
+  }
+
+  .subscribe-box input,
+  .subscribe-box button {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+}
+
+</style>

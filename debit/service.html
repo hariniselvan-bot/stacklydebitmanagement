@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Header</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #eef1e6;
+}
+
+/* ================= HEADER ================= */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 80px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: 0.3s;
+}
+
+/* SCROLL */
+.header.scrolled {
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.logo img {
+  height: 45px;
+  filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(487%) hue-rotate(40deg);
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 35px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #0d2b1f;
+  font-size: 17px;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #7ed321;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* ICON */
+.icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #000;
+}
+
+.icon:hover {
+  color: #7ed321;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #8be12f;
+  color: #0d2b1f;
+  padding: 12px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+}
+
+/* ================= MOBILE ================= */
+.mobile-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+
+  .header {
+    padding: 15px 20px;
+  }
+
+  .nav {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    display: none;
+    padding: 25px;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .desktop-btn {
+    display: none;
+  }
+
+  .mobile-btn {
+    display: flex;
+    width: 90%;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .icon span {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="logo.webp" alt="logo">
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="navMenu">
+    <a href="home.html">HOME +</a>
+    <a href="about.html">ABOUT +</a>
+    <a href="service.html" class="active">SERVICES +</a>
+    <a href="page.html">PAGES +</a>
+    <a href="blog.html">BLOG +</a>
+
+    <!-- MOBILE BUTTON -->
+    <a href="contact.html" class="btn mobile-btn">Get Started ↗</a>
+  </nav>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <a href="#" class="icon"><i class="fa fa-search"></i><span>Search</span></a>
+
+    <a href="login.html" class="icon">
+      <i class="fa fa-user"></i>
+      <span>Login</span>
+    </a>
+
+    <!-- DESKTOP BUTTON -->
+    <a href="contact.html" class="btn desktop-btn">Get Started ↗</a>
+
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+</header>
+
+<script>
+
+// MENU
+const hamburger = document.getElementById("hamburger");
+const nav = document.getElementById("navMenu");
+
+hamburger.onclick = () => {
+  nav.classList.toggle("active");
+};
+
+// SCROLL
+window.addEventListener("scroll", () => {
+  const header = document.querySelector(".header");
+
+  if (window.scrollY > 50) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+});
+
+</script>
+
+
+<section class="about-hero">
+
+  <!-- LEFT CARD -->
+  <div class="card card-left">
+    <img src="cardd.webp" alt="">
+  </div>
+
+  <!-- RIGHT CARD -->
+  <div class="card card-right">
+    <img src="cardd.webp" alt="">
+  </div>
+
+  <!-- CENTER TEXT -->
+  <div class="about-content">
+    <h1>SERVICE</h1>
+    <div class="breadcrumb">
+      Home / <span>SERVICE</span>
+    </div>
+  </div>
+
+</section>
+
+<style>
+
+/* ABOUT SECTION */
+.about-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  padding: 80px 20px;
+
+   background: #d9e4bb;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* TEXT */
+.about-content h1 {
+  font-size: 60px;
+  color: #0d2b1f;
+}
+
+.breadcrumb {
+  margin-top: 10px;
+  font-size: 16px;
+}
+/* SECTION */
+.about-hero{
+  position:relative;
+  height:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* CARDS */
+.card{
+  position:absolute;
+}
+
+.card img{
+  width:180px;
+  border-radius:15px;
+}
+
+/* LEFT */
+.card-left{
+  left:80px;
+  top:80px;
+}
+
+/* RIGHT */
+.card-right{
+  right:80px;
+  bottom:60px;
+}
+
+/* TEXT */
+.about-content h1{
+  font-size:48px;
+}
+
+.breadcrumb{
+  margin-top:10px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+
+  .about-hero{
+    height:250px;
+    padding:20px;
+  }
+
+  /* SMALL CARDS */
+  .card img{
+    width:90px;
+    opacity:0.7;
+  }
+
+  /* REPOSITION */
+  .card-left{
+    left:10px;
+    top:40px;
+  }
+
+  .card-right{
+    right:10px;
+    bottom:20px;
+  }
+
+  /* TEXT FIX */
+  .about-content h1{
+    font-size:28px;
+  }
+
+  .breadcrumb{
+    font-size:14px;
+  }
+
+}@media(max-width:900px){
+  .card img{
+    filter:blur(1px);
+  }
+}
+.breadcrumb span {
+  color: #7ed321;
+}
+
+/* FLOATING CARDS */
+.card {
+  position: absolute;
+  width: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: float 4s ease-in-out infinite;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+/* DESKTOP */
+.card-left {
+  left: 120px;
+  top: 80px;
+}
+
+.card-right {
+  right: 120px;
+  top: 140px;
+  animation-delay: 1s;
+}
+
+/* FLOAT */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+  .about-content h1 {
+    font-size: 34px;
+  }
+
+  .breadcrumb {
+    font-size: 14px;
+  }
+
+  .card {
+    width: 120px;
+    opacity: 0.8;
+  }
+
+  .card-left {
+    left: -20px;
+    top: 50px;
+  }
+
+  .card-right {
+    right: -20px;
+    top: 120px;
+  }
+}
+
+</style>
+<section class="finto-services">
+
+  <span class="finto-tag finto-anim">OUR SERVICES</span>
+
+  <h1 class="finto-title finto-anim">
+    Get Started And Enjoy <br> Full Service Features
+  </h1>
+
+  <div class="finto-cards">
+
+    <div class="finto-card finto-anim">
+      <h3>Global Payments</h3>
+      <p>
+        With a robust suite of products ranging from digital banking and payment processing to wealth management and blockchain applications.
+      </p>
+      <div class="finto-bottom">
+        <i class="fa fa-globe"></i>
+        <div class="finto-arrow">↗</div>
+      </div>
+    </div>
+
+    <div class="finto-card finto-anim">
+      <h3>Global Payments</h3>
+      <p>
+        With a robust suite of products ranging from digital banking and payment processing to wealth management and blockchain applications.
+      </p>
+      <div class="finto-bottom">
+        <i class="fa fa-bullseye"></i>
+        <div class="finto-arrow">↗</div>
+      </div>
+    </div>
+
+    <div class="finto-card finto-anim">
+      <h3>Multiple Cards</h3>
+      <p>
+        With a robust suite of products ranging from digital banking and payment processing to wealth management and blockchain applications.
+      </p>
+      <div class="finto-bottom">
+        <i class="fa fa-users"></i>
+        <div class="finto-arrow">↗</div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.finto-services {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+/* TAG */
+.finto-tag {
+  background: #8be12f;
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* TITLE */
+.finto-title {
+  font-size: 42px;
+  margin-bottom: 50px;
+  color: #0d2b1f;
+}
+
+/* CARDS */
+.finto-cards {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.finto-card {
+  width: 320px;
+  background: #ebe6d6;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.finto-card:hover {
+  transform: translateY(-8px);
+}
+
+.finto-bottom {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.finto-arrow {
+  width: 45px;
+  height: 45px;
+  background: #8be12f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SAFE ANIMATION ===== */
+
+/* DEFAULT = VISIBLE */
+.finto-anim {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+/* WHEN SCROLL IN */
+.finto-anim.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* WHEN OUT (LIGHT FADE ONLY) */
+.finto-anim.fade {
+  transform: translateY(20px);
+  opacity: 0.7; /* NOT 0 */
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+
+  .finto-services {
+    padding: 60px 20px;
+  }
+
+  .finto-title {
+    font-size: 28px;
+  }
+
+  .finto-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .finto-card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+}
+
+</style>
+
+<script>
+
+const fintoItems = document.querySelectorAll('.finto-anim');
+
+window.addEventListener("scroll", () => {
+
+  fintoItems.forEach(item => {
+
+    const rect = item.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight - 100) {
+      item.classList.add("show");
+      item.classList.remove("fade");
+    } else {
+      item.classList.remove("show");
+      item.classList.add("fade");
+    }
+
+  });
+
+});
+
+</script>
+<section class="finto-team">
+
+  <span class="finto-team-tag">OUR TEAM</span>
+
+  <h1 class="finto-team-title">
+    Meet The Amazing Team <br> Behind Finto
+  </h1>
+
+  <div class="finto-team-cards">
+
+    <!-- MEMBER -->
+    <div class="finto-team-card">
+      <img src="h3-testimonial-1.webp">
+      <h3>Mirginia L. Franklin</h3>
+      <p>Investment Strategist</p>
+    </div>
+
+    <div class="finto-team-card">
+      <img src="women.webp">
+      <h3>Christian B. Salas</h3>
+      <p>CEO & Founder</p>
+    </div>
+
+    <div class="finto-team-card">
+      <img src="h3-testimonial-3.webp">
+      <h3>Brian S. Harman</h3>
+      <p>Lead Advisor</p>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.finto-team {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+/* TAG */
+.finto-team-tag {
+  background: #8be12f;
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* TITLE */
+.finto-team-title {
+  font-size: 42px;
+  margin-bottom: 50px;
+  color: #0d2b1f;
+}
+
+/* CARDS */
+.finto-team-cards {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.finto-team-card {
+  width: 320px;
+  text-align: center;
+}
+
+/* IMAGE */
+.finto-team-card img {
+  width: 100%;
+  border-radius: 25px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+/* HOVER */
+.finto-team-card:hover img {
+  transform: scale(1.05);
+}
+
+/* TEXT */
+.finto-team-card h3 {
+  margin-bottom: 5px;
+}
+
+.finto-team-card p {
+  color: #555;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+
+  .finto-team {
+    padding: 60px 20px;
+  }
+
+  .finto-team-title {
+    font-size: 28px;
+  }
+
+  .finto-team-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .finto-team-card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+}
+
+</style>
+
+<!-- ================= WHY CHOOSE (UNIQUE) ================= -->
+<section class="wc-section" id="wcSection">
+
+  <!-- TOP -->
+  <div class="wc-top">
+
+    <!-- IMAGE -->
+    <div class="wc-image-box">
+      <img src="machine.webp" alt="">
+
+      <!-- VIDEO BTN -->
+      <a href="404.html" class="wc-play">▶</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="wc-content">
+      <p class="wc-tag">WHY CHOOSE US</p>
+
+      <h1>
+        Grow Your Transaction 
+        <span class="wc-wave">From</span> Another Level
+      </h1>
+
+      <p class="wc-desc">
+        With a robust suite of products ranging from digital banking and payment processing to wealth management.
+      </p>
+
+      <a href="about.html" class="wc-btn">Learn More ↗</a>
+    </div>
+
+  </div>
+
+  <!-- CARDS -->
+  <div class="wc-cards">
+
+    <div class="wc-card">
+      <div class="wc-icon">💵</div>
+      <h3>Global Payments</h3>
+      <p>Digital banking and payment processing solutions.</p>
+    </div>
+
+    <div class="wc-card">
+      <div class="wc-icon">💰</div>
+      <h3>Revenue & Finance</h3>
+      <p>Manage and grow your financial systems easily.</p>
+    </div>
+
+    <div class="wc-card">
+      <div class="wc-icon">📱</div>
+      <h3>Bank As A Service</h3>
+      <p>Modern banking infrastructure for businesses.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.wc-section {
+  padding: 100px 90px;
+  background: #f6f7f4;
+
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 0.8s ease;
+}
+
+.wc-section.wc-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TOP */
+.wc-top {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+/* IMAGE */
+.wc-image-box {
+  width: 50%;
+  position: relative;
+}
+
+.wc-image-box img {
+  width: 100%;
+  border-radius: 25px;
+}
+
+/* PLAY BUTTON */
+.wc-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 28px;
+  text-decoration: none;
+  color: #0f3d2e;
+
+  transition: 0.3s;
+}
+
+.wc-play:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* CONTENT */
+.wc-content {
+  width: 50%;
+}
+
+.wc-tag {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.wc-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #0f3d2e;
+}
+
+/* WAVE */
+.wc-wave {
+  position: relative;
+}
+
+.wc-wave::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 8px;
+
+  background: url("data:image/svg+xml;utf8,<svg width='100' height='10' viewBox='0 0 100 10' xmlns='http://www.w3.org/2000/svg'><path d='M0 5 Q 5 0, 10 5 T 20 5 T 30 5 T 40 5 T 50 5 T 60 5 T 70 5 T 80 5 T 90 5 T 100 5' stroke='%238bd400' fill='transparent' stroke-width='2'/></svg>");
+  background-size: 100px 10px;
+}
+
+/* TEXT */
+.wc-desc {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.wc-btn {
+  display: inline-block;
+  background: #0f3d2e;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+/* CARDS */
+.wc-cards {
+  display: flex;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.wc-card {
+  flex: 1;
+  background: #eae5d7;
+  padding: 30px;
+  border-radius: 25px;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.6s ease;
+}
+
+/* ANIMATION */
+.wc-section.wc-show .wc-card:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+.wc-section.wc-show .wc-card:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+.wc-section.wc-show .wc-card:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+/* ICON */
+.wc-icon {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .wc-top {
+    flex-direction: column;
+  }
+
+  .wc-image-box,
+  .wc-content {
+    width: 100%;
+  }
+
+  .wc-cards {
+    flex-direction: column;
+  }
+}
+@media (max-width: 900px) {
+
+  /* SECTION */
+  .wc-section {
+    padding: 50px 20px;
+  }
+
+  /* TOP LAYOUT */
+  .wc-top {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* IMAGE */
+  .wc-image-box {
+    width: 100%;
+  }
+
+  .wc-image-box img {
+    height: 220px;
+    object-fit: cover;
+  }
+
+  /* PLAY BUTTON (SMALLER 🔥) */
+  .wc-play {
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
+  }
+
+  /* CONTENT */
+  .wc-content {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* TITLE */
+  .wc-content h1 {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  /* DESC */
+  .wc-desc {
+    font-size: 14px;
+  }
+
+  /* BUTTON */
+  .wc-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* CARDS */
+  .wc-cards {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  /* CARD */
+  .wc-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .wc-card h3 {
+    font-size: 18px;
+  }
+
+  .wc-card p {
+    font-size: 14px;
+  }
+
+  /* ICON */
+  .wc-icon {
+    font-size: 24px;
+  }
+}
+</style>
+
+<script>
+
+/* 🔥 SCROLL ANIMATION (REPEAT) */
+const wc = document.getElementById("wcSection");
+
+window.addEventListener("scroll", () => {
+  const trigger = window.innerHeight * 0.85;
+  const top = wc.getBoundingClientRect().top;
+
+  if (top < trigger) {
+    wc.classList.add("wc-show");
+  } else {
+    wc.classList.remove("wc-show"); // repeat
+  }
+});
+
+</script>
+<section class="finto-blog">
+
+  <!-- LEFT IMAGE -->
+  <div class="finto-blog-left zoom-anim">
+    <img src="bank.webp">
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="finto-blog-right">
+
+    <!-- SEARCH -->
+    <div class="finto-search zoom-anim">
+      <input type="text" placeholder="Search...">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="finto-services-box zoom-anim">
+      <h3>Popular Services</h3>
+      <ul>
+        <li>Mobile Transaction</li>
+        <li>Online Banking</li>
+        <li>Digital Wallet</li>
+        <li>Retail Banking</li>
+        <li>Wealth Management</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.finto-blog {
+  display: flex;
+  gap: 30px;
+  padding: 80px 60px;
+}
+
+/* LEFT */
+.finto-blog-left {
+  width: 65%;
+}
+
+.finto-blog-left img {
+  width: 100%;
+  border-radius: 25px;
+}
+
+/* RIGHT */
+.finto-blog-right {
+  width: 35%;
+}
+
+/* SEARCH BOX */
+.finto-search {
+  display: flex;
+  background: #e5e9e4;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.finto-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.finto-search button {
+  background: #8be12f;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+/* SERVICES BOX */
+.finto-services-box {
+  background: #e5e9e4;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.finto-services-box h3 {
+  margin-bottom: 15px;
+}
+
+.finto-services-box ul {
+  list-style: none;
+}
+
+.finto-services-box li {
+  margin-bottom: 10px;
+}
+
+/* ===== ZOOM ANIMATION ===== */
+
+/* DEFAULT (VISIBLE SAFE) */
+.zoom-anim {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.7s ease;
+}
+
+/* WHEN OUT */
+.zoom-anim.zoom-out {
+  opacity: 0.6;
+  transform: scale(1.1); /* slightly bigger */
+}
+
+/* WHEN IN VIEW */
+.zoom-anim.zoom-show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+
+  .finto-blog {
+    flex-direction: column;
+    padding: 60px 20px;
+  }
+
+  .finto-blog-left,
+  .finto-blog-right {
+    width: 100%;
+  }
+
+}
+
+</style>
+
+<script>
+
+const zoomItems = document.querySelectorAll('.zoom-anim');
+
+window.addEventListener("scroll", () => {
+
+  zoomItems.forEach(item => {
+
+    const rect = item.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight - 100) {
+      item.classList.add("zoom-show");
+      item.classList.remove("zoom-out");
+    } else {
+      item.classList.remove("zoom-show");
+      item.classList.add("zoom-out");
+    }
+
+  });
+
+});
+
+</script>
+
+<section class="finto-detail">
+
+  <!-- LEFT -->
+  <div class="finto-left">
+
+    <h1>Global Payments</h1>
+
+    <p>
+      Our mission is to bridge the gap between traditional banking and modern technology offering innovative and seamless financial services.
+    </p>
+
+    <p>
+      We are redefining the financial services industry with our innovative fintech solutions and advanced expertise.
+    </p>
+
+    <!-- QUOTE -->
+    <div class="finto-quote">
+      “Our mission is to bridge the gap between traditional banking and modern technology, offering innovative and seamless financial services.”
+    </div>
+
+    <p>
+      With a robust suite of products ranging from digital banking and payment processing to wealth management and blockchain applications.
+    </p>
+
+    <!-- LIST -->
+    <h2>Our Online Banking Solution</h2>
+
+    <ul class="finto-list">
+      <li>Registration and Verification</li>
+      <li>Making Transactions</li>
+      <li>Monitoring and Managing Accounts</li>
+      <li>Built for Global payments</li>
+      <li>Spend without borders</li>
+    </ul>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="finto-right">
+
+    <!-- TAGS -->
+    <div class="finto-box">
+      <h3>Tags</h3>
+      <div class="tags">
+        <span>Financial</span>
+        <span>Growth</span>
+        <span>Planning</span>
+        <span>Management</span>
+        <span>Transfer</span>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <form action="contact.html" method="GET" class="finto-box">
+
+      <h3>Get In Touch</h3>
+
+      <input type="text" name="name" placeholder="Name" required>
+
+      <input type="email" name="email" placeholder="Email" required>
+
+      <textarea name="message" placeholder="Your Message" required></textarea>
+
+      <button type="submit" class="finto-btn">Contact Us ↗</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.finto-detail {
+  display: flex;
+  gap: 40px;
+  padding: 80px 60px;
+}
+
+/* LEFT */
+.finto-left {
+  width: 65%;
+}
+
+.finto-left h1 {
+  margin-bottom: 20px;
+}
+
+.finto-left p {
+  margin-bottom: 15px;
+  color: #444;
+}
+
+/* QUOTE */
+.finto-quote {
+  background: #0d2b1f;
+  color: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 25px 0;
+}
+
+/* LIST */
+.finto-list {
+  margin-top: 20px;
+}
+
+.finto-list li {
+  margin-bottom: 10px;
+  list-style: none;
+  position: relative;
+  padding-left: 25px;
+}
+
+.finto-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #8be12f;
+}
+
+/* RIGHT */
+.finto-right {
+  width: 35%;
+}
+
+/* BOX */
+.finto-box {
+  background: #e5e9e4;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tags span {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* INPUT */
+.finto-box input,
+.finto-box textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+/* FOCUS EFFECT */
+.finto-box input:focus,
+.finto-box textarea:focus {
+  border: 1px solid #8be12f;
+}
+
+/* TEXTAREA */
+.finto-box textarea {
+  height: 120px;
+}
+
+/* BUTTON */
+.finto-btn {
+  margin-top: 15px;
+  width: 100%;
+  background: #8be12f;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+
+  .finto-detail {
+    flex-direction: column;
+    padding: 60px 20px;
+  }
+
+  .finto-left,
+  .finto-right {
+    width: 100%;
+  }
+
+}
+
+</style>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <h1>Subscribe Newsletter</h1>
+
+      <div class="subscribe-box">
+        <input type="email" placeholder="Enter Your Email">
+        <button onclick="window.location.href='404.html'">Subscribe ↗</button>
+      </div>
+
+      <div class="social">
+        <p>Follow Us:</p>
+        <div class="icons">
+          <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+          <a href="404.html"><i class="fab fa-x-twitter"></i></a>
+          <a href="404.html"><i class="fab fa-instagram"></i></a>
+          <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="home.html">home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="service.html">service</a></li>
+        <li><a href="page.html">page</a></li>
+        <li><a href="blog.html">blog</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h3>Our Services</h3>
+      <ul>
+        <li><a href="404.html">Mobile Banking</a></li>
+        <li><a href="404.html">Advanced Security</a></li>
+        <li><a href="404.html">Digital Wallet</a></li>
+        <li><a href="404.html">Budgeting Tools</a></li>
+        <li><a href="404.html">Making Transactions</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h3>Get In Touch</h3>
+
+      <p><strong>📍 Location:</strong><br>18 Tanglewood Lane Gulfport</p>
+      <p><strong>✉ Email:</strong><br>hello@finto.com</p>
+      <p><strong>📞 Phone:</strong><br>+001 (808) 5550148</p>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <p>© <span>Stackly</span> Is Proudly Owned By <span>HiBootstrap</span></p>
+
+    <img src="logo.webp" alt="logo">
+
+    <div class="footer-links">
+      <a href="404.html">Privacy Policy</a>
+      <span>•</span>
+      <a href="404.html">Terms & Conditions</a>
+    </div>
+
+  </div>
+
+</footer>
+
+<style>
+
+/* FOOTER */
+.footer {
+  background: #0f3d2e;
+  color: #fff;
+  padding: 80px 90px 30px;
+}
+
+/* TOP */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* COLUMN */
+.footer-col {
+  flex: 1;
+}
+
+/* TITLE */
+.footer-col h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.footer-col h3 {
+  margin-bottom: 20px;
+}
+
+/* SUBSCRIBE */
+.subscribe-box {
+  display: flex;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.subscribe-box input {
+  flex: 1;
+  border: none;
+  padding: 15px;
+  outline: none;
+}
+
+.subscribe-box button {
+  background: #8bd400;
+  border: none;
+  padding: 15px 25px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* SOCIAL */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icons a {
+  text-decoration: none;
+}
+
+.icons i {
+  background: #fff;
+  color: #0f3d2e;
+  padding: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+/* LINKS */
+.footer a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #8bd400;
+}
+
+/* LIST */
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+/* CONTACT */
+.footer-col p {
+  margin-bottom: 15px;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 20px;
+}
+
+.footer-bottom span {
+  color: #8bd400;
+}
+
+.footer-bottom img {
+  height: 40px;
+}
+
+.footer-links a {
+  margin: 0 5px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 900px) {
+
+  .footer {
+    padding: 50px 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-col h1 {
+    font-size: 26px;
+  }
+
+  .subscribe-box {
+    flex-direction: column;
+  }
+
+  .subscribe-box input,
+  .subscribe-box button {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+}
+
+</style>

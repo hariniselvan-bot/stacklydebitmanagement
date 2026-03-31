@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>404 - Page Not Found</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND */
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+
+  background:#eef1e6;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+
+/* CONTAINER */
+.container{
+  position:relative;
+}
+
+/* 🎬 ANIMATED 404 */
+h1{
+  font-size:120px;
+  font-weight:800;
+  color:#0d2b1f;
+  animation: floatText 3s ease-in-out infinite;
+}
+
+/* FLOAT TEXT */
+@keyframes floatText{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-15px); }
+}
+
+/* ✨ GLOW EFFECT */
+h1 span{
+  color:#8be12f;
+  text-shadow:0 0 15px rgba(139,225,47,0.6);
+}
+
+/* MESSAGE */
+p{
+  margin:10px 0 20px;
+  color:#555;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:12px 25px;
+  background:#8be12f;
+  border-radius:10px;
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* 🎬 FLOATING ILLUSTRATION */
+.illustration{
+  position:absolute;
+  width:120px;
+  top:-80px;
+  left:50%;
+  transform:translateX(-50%);
+  animation: floatImg 4s ease-in-out infinite;
+}
+
+@keyframes floatImg{
+  0%,100%{ transform:translate(-50%,0); }
+  50%{ transform:translate(-50%,-20px); }
+}
+
+/* PARTICLES */
+.particles span{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#8be12f;
+  border-radius:50%;
+  opacity:0.6;
+  animation: float 5s infinite;
+}
+
+.particles span:nth-child(1){ left:20%; bottom:20%; }
+.particles span:nth-child(2){ left:70%; bottom:30%; animation-delay:2s; }
+.particles span:nth-child(3){ left:50%; bottom:10%; animation-delay:3s; }
+
+@keyframes float{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-25px); }
+  100%{ transform:translateY(0); }
+}
+
+/* MOBILE */
+@media(max-width:500px){
+  h1{ font-size:70px; }
+  .illustration{ width:80px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- 🎬 ILLUSTRATION -->
+  <img src="https://cdn-icons-png.flaticon.com/512/2748/2748558.png" class="illustration">
+
+  <h1><span>4</span>0<span>4</span></h1>
+
+  <p>Oops! The page you’re looking for doesn’t exist.</p>
+
+  <!-- ✅ BUTTON -->
+  <button class="btn" onclick="goBack()">⬅ Go Back</button>
+
+</div>
+
+<!-- PARTICLES -->
+<div class="particles">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<script>
+
+/* ✅ ONLY THIS FUNCTION (CLEAN) */
+function goBack(){
+  window.history.back();
+}
+
+</script>
+
+</body>
+</html>
